@@ -39,15 +39,16 @@ message isAdminResponse {
 
 
 /*
-milovigne@Mac GolandProjects % protoc \
-  -I=protos/proto \
-  --go_out=paths=source_relative: protos/gen/go \
-  --go-grpc_out=paths=source_relative: protos/gen/go \
-   protos/proto/sso/sso.proto
+protoc \
+  -I=proto \
+  --go_out=paths=source_relative:gen/go \
+  --go-grpc_out=paths=source_relative:gen/go \
+  proto/sso/sso.proto
 
-milovigne@Mac GolandProjects % ls protos/protos/gen/go/sso
 
-cd /Users/milovigne/GolandProjects/Frame
+milovigne@Mac GolandProjects % ls gen/go/sso
 
-go get git@github.com:demilovinever/Frame.git
+cd /Users/milovigne/GolandProjects/Frame_Protos
+
+go get git@github.com:demilovinever/Frame_Protos.git
  */
