@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "Frame_protos/gen/go/sso;ssov1";
+
+service Auth {
+  rpc Register (RegisterRequest) returns (RegisterResponse);
+  rpc Login (LoginRequest) returns (LoginResponse);
+  rpc isAdmin (isAdminRequest) returns (isAdminResponse);
+}
+
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+  int32 app_id = 3;
+}
+
+message isAdminRequest {
+  int64 user_id = 1;
+}
+
+message RegisterResponse {
+  int64 user_id = 1;
+}
+
+message LoginResponse {
+  string token = 1;
+}
+
+message isAdminResponse {
+  bool is_admin = 1;
+}
+
+
+/*
+milovigne@Mac GolandProjects % protoc \
+  -I=protos/proto \
+  --go_out=paths=source_relative: protos/gen/go \
+  --go-grpc_out=paths=source_relative: protos/gen/go \
+   protos/proto/sso/sso.proto
+
+milovigne@Mac GolandProjects % ls protos/protos/gen/go/sso
+
+cd /Users/milovigne/GolandProjects/Frame
+
+go get git@github.com:demilovinever/Frame.git
+ */
